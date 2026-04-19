@@ -1,0 +1,9 @@
+pandas
+scikit-learn
+xgboost
+matplotlib
+seaborn
+joblib
+fastapi
+uvicorn
+jinja2

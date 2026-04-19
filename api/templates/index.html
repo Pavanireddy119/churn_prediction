@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Churn Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            background: #fff;
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 32px 28px 24px 28px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        h2 {
+            text-align: center;
+            color: #2d3a4b;
+            margin-bottom: 24px;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            color: #2d3a4b;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            border: 1px solid #bfc9d9;
+            border-radius: 4px;
+            font-size: 15px;
+        }
+        .btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px;
+            background: #2d7ff9;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #1a5dcc;
+        }
+        .result {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        .result.stay {
+            color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Customer Churn Prediction</h2>
+        <form method="post">
+            <label>Credit Score:
+                <input type="number" name="credit_score" step="any" required value="{{ credit_score }}">
+            </label>
+            <label>Country:
+                <select name="country" required>
+                    {% for k, v in country_map.items() %}
+                        <option value="{{ k }}" {% if country == k|string %}selected{% endif %}>{{ v }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Gender:
+                <select name="gender" required>
+                    {% for k, v in gender_map.items() %}
+                        <option value="{{ k }}" {% if gender == k|string %}selected{% endif %}>{{ v }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Age:
+                <input type="number" name="age" step="any" required value="{{ age }}">
+            </label>
+            <label>Tenure:
+                <input type="number" name="tenure" step="any" required value="{{ tenure }}">
+            </label>
+            <label>Balance:
+                <input type="number" name="balance" step="any" required value="{{ balance }}">
+            </label>
+            <label>Products Number:
+                <input type="number" name="products_number" step="any" required value="{{ products_number }}">
+            </label>
+            <label>Credit Card:
+                <select name="credit_card" required>
+                    <option value="1" {% if credit_card == '1' %}selected{% endif %}>Yes</option>
+                    <option value="0" {% if credit_card == '0' %}selected{% endif %}>No</option>
+                </select>
+            </label>
+            <label>Active Member:
+                <select name="active_member" required>
+                    <option value="1" {% if active_member == '1' %}selected{% endif %}>Yes</option>
+                    <option value="0" {% if active_member == '0' %}selected{% endif %}>No</option>
+                </select>
+            </label>
+            <label>Estimated Salary:
+                <input type="number" name="estimated_salary" step="any" required value="{{ estimated_salary }}">
+            </label>
+            <button class="btn" type="submit">Predict</button>
+        </form>
+        {% if result %}
+            <div class="result {% if 'STAY' in result %}stay{% endif %}">
+                {{ result }}
+            </div>
+            <form method="get" style="text-align:center; margin-top:18px;">
+                <button class="btn" type="submit">New Prediction</button>
+            </form>
+        {% endif %}
+        {% if alert_message %}
+            <div style="margin-top:18px; color:#e74c3c; font-weight:bold; text-align:center; font-size:18px;">
+                {{ alert_message }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
